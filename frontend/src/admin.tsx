@@ -1,3 +1,4 @@
+import { filterDocuments } from "./document-filter";
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { errorCode, jobIsActive, request, sectionName, sourceHref } from "./api";
@@ -132,6 +133,8 @@ export function Documents({ status, revision, job, locked, pollError, operationE
   initialDocumentId?: string;
 }) {
   const [documents, setDocuments] = useState<DocumentMetadata[] | null>(null);
+  const [documentFilter, setDocumentFilter] = useState("");
+  const visibleDocuments = filterDocuments(documents ?? [], documentFilter);
   const [bundles, setBundles] = useState<string[] | null>(null);
   const [documentError, setDocumentError] = useState<string | null>(null);
   const [bundleError, setBundleError] = useState<string | null>(null);
@@ -203,9 +206,16 @@ export function Documents({ status, revision, job, locked, pollError, operationE
     <div className="document-grid">
       <section className="document-list" aria-label="Активные документы">
         <h2>Активные документы</h2>
+        <div className="document-filter">
+          <label htmlFor="document-filter">Фильтр документов</label>
+          <input id="document-filter" type="search" data-testid="document-filter"
+            placeholder="Название, идентификатор или версия" value={documentFilter}
+            onChange={(event) => setDocumentFilter(event.target.value)} />
+          {documents && !documentError && <p className="muted" aria-live="polite">Найдено: {visibleDocuments.length} из {documents.length}</p>}
+        </div>
         {documentError ? <ErrorLine code={documentError} /> : documents === null ? <p className="muted" role="status">Загружаем документы…</p> :
-          documents.length === 0 ? <p className="muted">В активном снимке нет документов.</p> : <ul>
-            {documents.map((document) => <li key={document.document_id}>
+          documents.length === 0 ? <p className="muted">В активном снимке нет документов.</p> : visibleDocuments.length === 0 ? <p className="muted">По фильтру ничего не найдено.</p> : <ul>
+            {visibleDocuments.map((document) => <li key={document.document_id}>
               <button type="button" data-testid={/quickstart/i.test(document.document_id) ? "document-quickstart" : "document-item"} data-document-id={document.document_id}
                 aria-pressed={document.document_id === detailDocument?.document_id}
                 onClick={() => { setSelected(document); setConfirmation(false); }}>
