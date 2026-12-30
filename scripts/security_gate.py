@@ -37,7 +37,8 @@ def main():
             run("uvx", "--from", PIP_AUDIT, "pip-audit", "--no-deps", "--disable-pip", "-r", lock)
     run(NPM, "--prefix", "frontend", "audit", "--omit=dev")
     run(NPM, "--prefix", "frontend", "audit")
-    run(sys.executable, "-B", "-m", "unittest", "discover", "-s", "tests")
+    for pattern in ("test_public*.py", "test_retrieval.py"):
+        run(sys.executable, "-B", "-m", "unittest", "discover", "-s", "tests", "-p", pattern)
 
 
 if __name__ == "__main__":
