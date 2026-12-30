@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "bundles": {
+    "initial": {
+      "inventory_sha256": "88047c7e4201788212454a9b7647c715ed4bfef15d740f605c1f7dcc3fcfabc0"
+    },
+    "remote-config-v1-0-2": {
+      "inventory_sha256": "6bbd1faf3fe665e4a233fb50c77f595f8a667d24b3a75fb8fc54b4f220bf7fbe"
+    }
+  }
+}

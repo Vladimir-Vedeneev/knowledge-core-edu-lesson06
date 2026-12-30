@@ -1,0 +1,17 @@
+_private_corporate/
+.env
+.env.*
+!.env.example
+storage/
+checkpoints/
+reports/
+data/corporate/
+*.key
+*.pem
+*.sqlite*
+*.db
+__pycache__/
+.venv/
+node_modules/
+dist/
+.vercel/

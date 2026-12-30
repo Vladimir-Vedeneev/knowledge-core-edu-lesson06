@@ -1,0 +1,96 @@
+{
+  "repository": "NousResearch/hermes-agent",
+  "tag": "v1.1.2",
+  "commit": "d8778557d325ba4ad5c7da02ec9717c7e7b72e66",
+  "retrieved_at": "2026-12-29T17:58:57Z",
+  "license": "MIT",
+  "license_path": "raw/LICENSE",
+  "license_blob_sha": "6dd14de3f2831fa3022aaa0ac8012d103cf18fd4",
+  "official_docs_base": "https://hermesagent.com/docs/",
+  "documents": [
+    {
+      "document_id": "installation",
+      "title": "Installation",
+      "upstream_path": "apps/docs/content/en/getting-started/installation.md",
+      "raw_path": "raw/installation.md",
+      "blob_sha": "2f26d0b3e4b7ba7b309a160525e5ec75133400d2"
+    },
+    {
+      "document_id": "quickstart",
+      "title": "Hermes Agent Quickstart",
+      "upstream_path": "apps/docs/content/en/getting-started/quickstart.mdx",
+      "raw_path": "raw/quickstart.mdx",
+      "blob_sha": "d9e52571bddd181e58522cf9f22722bd584b94b6"
+    },
+    {
+      "document_id": "memory-explained",
+      "title": "Memory in Plain English",
+      "upstream_path": "apps/docs/content/en/getting-started/memory-explained.md",
+      "raw_path": "raw/memory-explained.md",
+      "blob_sha": "6f034ce217a5de82ffbacfda386e19960d48de18"
+    },
+    {
+      "document_id": "troubleshooting-agent-quality",
+      "title": "Troubleshooting: \"My Agent Feels Dumber\"",
+      "upstream_path": "apps/docs/content/en/guides/troubleshooting-agent-quality.md",
+      "raw_path": "raw/troubleshooting-agent-quality.md",
+      "blob_sha": "1e41dc692445ac77e9a68cf613713e94bca38502"
+    },
+    {
+      "document_id": "faq",
+      "title": "FAQ & Troubleshooting",
+      "upstream_path": "apps/docs/content/en/reference/faq.md",
+      "raw_path": "raw/faq.md",
+      "blob_sha": "860cae8d4f0992546a992fe0285b3b9217696d68"
+    },
+    {
+      "document_id": "cli-symbols",
+      "title": "CLI Symbols Glossary",
+      "upstream_path": "apps/docs/content/en/reference/cli-symbols.md",
+      "raw_path": "raw/cli-symbols.md",
+      "blob_sha": "a69c8ff5d3812f33e28c2bcd1b78bff67b6171b8"
+    },
+    {
+      "document_id": "backup-and-transfer",
+      "title": "Backup & Transfer",
+      "upstream_path": "apps/docs/content/en/user-guide/backup-and-transfer.md",
+      "raw_path": "raw/backup-and-transfer.md",
+      "blob_sha": "2c4ed201d3cf713e7293a71c0b71798781fdd7ee"
+    },
+    {
+      "document_id": "configuring-models",
+      "title": "Configuring Models",
+      "upstream_path": "apps/docs/content/en/user-guide/configuring-models.md",
+      "raw_path": "raw/configuring-models.md",
+      "blob_sha": "403bf192ad6a4edc40ceb55eeb263021b91c9061"
+    },
+    {
+      "document_id": "credential-pools",
+      "title": "Credential Pools",
+      "upstream_path": "apps/docs/content/en/user-guide/features/credential-pools.md",
+      "raw_path": "raw/credential-pools.md",
+      "blob_sha": "0cd96fac98d9f5a70572f25f5003aa1d22b6bd20"
+    },
+    {
+      "document_id": "remote-config",
+      "title": "Remote Config",
+      "upstream_path": "apps/docs/content/en/user-guide/remote-config.md",
+      "raw_path": "raw/remote-config.md",
+      "blob_sha": "a95a192b72c464c978a35a392bb513bbcb89cf4e"
+    },
+    {
+      "document_id": "session-storage-recovery",
+      "title": "Session Storage Recovery",
+      "upstream_path": "apps/docs/content/en/user-guide/session-storage-recovery.md",
+      "raw_path": "raw/session-storage-recovery.md",
+      "blob_sha": "7b580946edf2b83f87f5915953975fa4cb287a67"
+    },
+    {
+      "document_id": "windows-wsl-quickstart",
+      "title": "Windows (WSL2) Guide",
+      "upstream_path": "apps/docs/content/en/user-guide/windows-wsl-quickstart.md",
+      "raw_path": "raw/windows-wsl-quickstart.md",
+      "blob_sha": "e24ab324da8d3c9f247af6f66ba891f6caf6242b"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "repository": "NousResearch/hermes-agent",
+  "tag": "v1.0.2",
+  "commit": "750c82d8c6ea29fe0d431cd71d4baef86692eb64",
+  "retrieved_at": "2026-12-29T18:52:24Z",
+  "license": "MIT",
+  "license_path": "raw/LICENSE",
+  "license_blob_sha": "6dd14de3f2831fa3022aaa0ac8012d103cf18fd4",
+  "license_sha256": "15557f5853f3906298ffc1da1b977def39b65bd7f7c63d6cc3d5161ea5c505e3",
+  "official_docs_base": "https://hermesagent.com/docs/",
+  "documents": [
+    {
+      "document_id": "remote-config",
+      "title": "Remote Config",
+      "upstream_path": "apps/docs/content/en/user-guide/remote-config.md",
+      "raw_path": "raw/remote-config.md",
+      "blob_sha": "64c7cbba0143f7c97fde49c26b1bcc13277977c1",
+      "raw_sha256": "b342e073bd211baa952c64d80fbceb4f1126671f6f4c0664b2263df75bb18520"
+    }
+  ]
+}
