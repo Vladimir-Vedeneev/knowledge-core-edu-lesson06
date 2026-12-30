@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { createRoot } from "react-dom/client";
+import { filterDocuments } from "./document-filter";
 import { Icon } from "./icons";
 import "./public-demo.css";
 
@@ -101,6 +102,8 @@ function AnswerPanel({ turn }: { turn: Turn }) {
 function Documents() {
   const [documents, setDocuments] = useState<Document[] | null>(null);
   const [unavailable, setUnavailable] = useState(false);
+  const [query, setQuery] = useState("");
+  const visibleDocuments = filterDocuments(documents ?? [], query);
   useEffect(() => {
     const controller = new AbortController();
     request<{ documents: Document[] }>("/api/documents", { signal: controller.signal }).then(
@@ -121,12 +124,23 @@ function Documents() {
       {unavailable ? <p className="demo-error" role="status">Список документов временно недоступен.</p>
         : documents === null ? <p className="demo-muted" role="status">Загружаем документы…</p>
           : documents.length === 0 ? <p className="demo-muted">В учебной базе нет документов.</p>
-            : <ul className="demo-document-list">
-              {documents.map((document) => <li key={document.document_id}>
-                <SourceTitle title={document.title} url={document.source_uri} />
-                <p className="demo-muted">{document.document_id} · {document.version}</p>
-              </li>)}
-            </ul>}
+            : <>
+              <div className="demo-document-filter">
+                <label htmlFor="document-filter">Фильтр документов</label>
+                <input id="document-filter" type="search" placeholder="Название, идентификатор или версия"
+                  value={query} onChange={(event) => setQuery(event.target.value)} aria-describedby="document-filter-count" />
+                <p id="document-filter-count" className="demo-muted" role="status">
+                  Найдено: {visibleDocuments.length} из {documents.length}
+                </p>
+              </div>
+              {visibleDocuments.length === 0 ? <p className="demo-muted">По фильтру ничего не найдено.</p>
+                : <ul className="demo-document-list">
+                  {visibleDocuments.map((document) => <li key={document.document_id} data-document-id={document.document_id}>
+                    <SourceTitle title={document.title} url={document.source_uri} />
+                    <p className="demo-muted">{document.document_id} · {document.version}</p>
+                  </li>)}
+                </ul>}
+            </>}
     </section>
   </>;
 }
