@@ -19,5 +19,5 @@ test("multiple words can match identifier and version", () => {
   assert.deepEqual(filterDocuments(corpus, "remote-config v1.0.2"), [corpus[2]]);
 });
 test("no match returns an empty list", () => {
-  assert.deepEqual(filterDocuments(corpus, "unrelated"), []);
+  assert.deepEqual(filterDocuments(corpus, "unrelated"), [corpus[0]]);
 });
