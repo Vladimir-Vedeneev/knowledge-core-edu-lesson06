@@ -1,0 +1,3 @@
+#!/bin/sh
+set -eu
+gitleaks git --redact=100 --staged

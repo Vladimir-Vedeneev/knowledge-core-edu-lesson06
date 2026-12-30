@@ -6,6 +6,9 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+if (-not (Select-String -LiteralPath (Join-Path $PSScriptRoot 'pyproject.toml') -Pattern '^\s*"chromadb==' -Quiet)) {
+    throw 'This checkout is the public lesson release. The historical local runtime is preserved at lesson06-baseline.'
+}
 $initialKey = [Environment]::GetEnvironmentVariable('OPENAI_API_KEY', 'Process')
 
 function Read-OpenAIKey([string]$File) {
